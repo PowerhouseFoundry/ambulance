@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="999 Ambulance">
+<title>999 Ambulance Call Simulator</title>
+<style>
+:root{--dark:#07111f;--panel:#0b1729;--line:rgba(255,255,255,.16);--text:#eef6ff;--muted:#b8c7df;--lime:#d7ff00;--red:#e33a3a;--blue:#236dff;--shadow:0 20px 55px rgba(0,0,0,.32);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;min-height:100vh;overflow:hidden;color:var(--text);background:url("assets/bg-lights.png") center/cover no-repeat,linear-gradient(180deg,#3e78c9,#dceeff);padding:10px;display:flex;align-items:center;justify-content:center}.app{width:min(1050px,98vw);height:min(740px,98vh);display:grid;grid-template-columns:305px 1fr;grid-template-rows:auto 1fr;gap:10px}.top{grid-column:1/-1;background:rgba(5,12,24,.88);border:1px solid var(--line);border-radius:22px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow)}.brand{display:flex;align-items:center;gap:12px}.brand img{width:44px;height:44px;object-fit:contain;background:white;border-radius:12px;padding:4px}.brand h1{font-size:22px;margin:0}.brand p{font-size:13px;margin:2px 0 0;color:var(--muted)}.status{font-weight:900;font-size:13px;padding:8px 12px;border-radius:999px;background:rgba(215,255,0,.13);border:1px solid rgba(215,255,0,.38);color:#efffa6;white-space:nowrap}.phone{position:relative;background:#07101f;border:1px solid rgba(255,255,255,.22);border-radius:31px;padding:30px 10px 10px;box-shadow:var(--shadow),inset 0 0 0 8px rgba(0,0,0,.2);min-height:0}.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:120px;height:22px;border-radius:0 0 15px 15px;background:#02040a;display:flex;align-items:center;justify-content:center;gap:10px}.speaker{width:55px;height:5px;border-radius:99px;background:#293447}.cam{width:8px;height:8px;border-radius:50%;background:#244f87}.phoneTop{height:24px;display:flex;justify-content:space-between;color:#cfe0ff;font-size:12px;padding:0 8px}.screen{height:calc(100% - 24px);display:flex;flex-direction:column;gap:8px}.digitsBox{background:#0d1a2e;border:1px solid var(--line);border-radius:18px;padding:9px}.digits{text-align:center;font-size:28px;letter-spacing:8px;min-height:36px;font-weight:800}.callRow{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;font-weight:700}.timer{color:#ffd66b;font-variant-numeric:tabular-nums}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.key{background:#121f36;border:1px solid var(--line);border-radius:15px;text-align:center;padding:8px 5px;cursor:pointer}.key b{font-size:21px}.key span{display:block;font-size:10px;color:#aebddd}.row{display:flex;gap:8px}.bigBtn,.smallBtn{border:0;border-radius:17px;font-weight:1000;cursor:pointer}.bigBtn{flex:1;padding:11px 8px;font-size:16px}.green{background:#25d976;color:#06130c}.red{background:#ff4747;color:white}.blue{background:#236dff;color:white}.yellow{background:#d7ff00;color:#07111f}.bigBtn:disabled,.smallBtn:disabled{opacity:.45;cursor:not-allowed}.voiceBox{background:rgba(215,255,0,.15);border:2px solid rgba(215,255,0,.65);border-radius:19px;padding:10px;font-size:12px;color:#efffa6;box-shadow:0 10px 24px rgba(0,0,0,.22)}.voiceBox button{width:100%;margin-top:8px;padding:13px;font-size:15px;letter-spacing:.4px}.voiceInstruction{margin:5px 0;color:#efffa6;font-weight:800;line-height:1.22}.right{display:grid;grid-template-rows:auto 1fr auto;gap:10px;min-height:0}.scenario{background:rgba(255,255,255,.94);color:#07111f;border-radius:22px;padding:11px;display:grid;grid-template-columns:60px 1fr auto;gap:10px;align-items:center;box-shadow:var(--shadow)}.scenario img{width:58px;height:58px;object-fit:contain}.scenario h2{margin:0;font-size:25px}.scenario p{margin:4px 0 0;font-size:16px;font-weight:750}.tag{font-size:12px;font-weight:1000;background:#e8f0ff;border:1px solid #cbd8ef;border-radius:999px;padding:8px 10px;white-space:nowrap}.operator{background:rgba(5,12,24,.88);border:1px solid var(--line);border-radius:22px;padding:12px;display:grid;grid-template-rows:auto 1fr;gap:9px;min-height:0;box-shadow:var(--shadow)}.opTop{display:flex;justify-content:space-between;align-items:center}.opTop h3{margin:0;font-size:18px}.script{overflow:auto;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.1);border-radius:17px;padding:10px}.line{display:flex;gap:8px;align-items:flex-start;margin-bottom:9px}.who{flex:0 0 78px;font-weight:1000;color:var(--lime);font-size:14px}.bubble{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:15px;padding:10px 12px;font-size:16px;font-weight:800;line-height:1.25}.bubble.current{background:var(--lime);color:#06111f}.bubble.user{background:#eaf1ff;color:#07111f}.listen{background:rgba(5,12,24,.88);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:var(--shadow)}.listenTop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.micState{font-size:12px;color:#cfe0ff;font-weight:900;text-align:right}.listenMain{width:100%;font-size:19px;padding:16px;box-shadow:0 10px 22px rgba(0,0,0,.22)}.listenMain.ready{background:#d7ff00;color:#07111f}.listenMain.wait{background:#24334f;color:white}.listenMain.listening{background:#236dff;color:white}.hint{font-size:12px;color:#b8c7df;margin-top:8px}.smallBtn{padding:10px 13px;font-size:14px}@media(max-width:900px){body{align-items:flex-start}.app{height:98vh;grid-template-columns:285px 1fr;gap:8px}.top{padding:8px 11px;border-radius:18px}.brand img{width:38px;height:38px}.brand h1{font-size:18px}.brand p{display:none}.phone{border-radius:28px;padding:28px 9px 9px}.digits{font-size:24px;min-height:33px}.key{padding:7px 4px;border-radius:14px}.key b{font-size:19px}.bigBtn{padding:10px 6px}.scenario{padding:9px;border-radius:19px;grid-template-columns:50px 1fr}.scenario img{width:48px;height:48px}.scenario h2{font-size:20px}.scenario p{font-size:14px}.scenario .tag{display:none}.operator,.listen{border-radius:18px;padding:9px}.bubble{font-size:15px}.listenMain{font-size:18px;padding:14px}}@media(max-width:680px){body{overflow:auto}.app{height:auto;grid-template-columns:1fr}.phone{max-width:330px;margin:auto;height:520px}.right{min-height:540px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><img src="assets/ambulance.png" alt="Ambulance"><div><h1>999 Ambulance Call Simulator</h1><p>Dial 999, then answer the call handler.</p></div></div><div class="status" id="globalStatus">Ready</div></header>
+<section class="phone"><div class="notch"><span class="speaker"></span><span class="cam"></span></div><div class="phoneTop"><span>Phone</span><span id="phoneStatus">idle</span></div><div class="screen"><div class="digitsBox"><div class="digits" id="digits"> </div><div class="callRow"><span id="callLine">Dial 999 then press CALL</span><span class="timer" id="timer">00:00</span></div></div><div class="pad" id="pad"></div><div class="row"><button class="bigBtn green" id="callBtn" disabled>CALL</button><button class="bigBtn red" id="endBtn" disabled>END</button></div><div class="voiceBox"><strong>STEP 1: START VOICE MODE</strong><div class="voiceInstruction">Tap once before the activity. Press Allow microphone. After this, use the yellow Tap to Speak button.</div><div id="micState">Mic: tap START VOICE MODE</div><button class="smallBtn blue" id="enableVoiceBtn">START VOICE MODE</button></div></div></section>
+<main class="right"><section class="scenario"><img src="assets/ambulance.png" alt=""><div><h2 id="scenarioTitle">Loading...</h2><p id="scenarioText"></p></div><div class="tag" id="scenarioId">AMBULANCE</div></section><section class="operator"><div class="opTop"><h3>Call script</h3><div class="status" id="stepBadge">Not connected</div></div><div class="script" id="scriptBox"></div></section><section class="listen"><div class="listenTop"><strong>Student answer</strong><span class="micState" id="answerStatus">Start voice mode first</span></div><button class="bigBtn yellow listenMain" id="listenBtn" disabled>TAP TO SPEAK</button><div class="hint">The app does not show answer choices. Listen to the handler, tap the button, then speak clearly.</div><div class="row" style="margin-top:9px"><button class="smallBtn yellow" id="readBtn">Read scenario</button><button class="smallBtn yellow" id="nextBtn">Next scenario</button><button class="smallBtn red" id="resetBtn">Reset</button></div></section></main>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const scenarios=[
+{id:'A1',title:'Collapse - not breathing',text:'Someone has collapsed. They are not breathing.'},
+{id:'A2',title:'Collapse - unconscious',text:'Someone has collapsed. They are breathing but not waking up.'},
+{id:'A3',title:'Severe bleeding',text:'Someone has a deep cut and is bleeding a lot.'},
+{id:'A4',title:'Choking',text:'Someone is choking and cannot breathe properly.'},
+{id:'A5',title:'Seizure',text:'Someone has fallen to the floor and is shaking.'},
+{id:'A6',title:'Allergic reaction',text:'Someone is having a bad allergic reaction. Their face is swelling and they are struggling to breathe.'},
+{id:'A7',title:'Chest pain',text:'Someone has sudden chest pain and feels very unwell.'},
+{id:'A8',title:'Serious fall',text:'Someone has fallen badly and hit their head.'},
+{id:'A9',title:'Burn or scald',text:'Someone has been badly burned by something hot.'},
+{id:'A10',title:'Breathing difficulty',text:'Someone is struggling to breathe and getting worse.'}
+];
+const steps=[
+{op:'Emergency. Which service do you require?'},
+{op:'Ambulance. Tell me exactly what has happened.'},
+{op:'Is the patient awake?'},
+{op:'Is the patient breathing?'},
+{op:'What is the address or location of the emergency?'},
+{op:'Can you tell me the postcode, or a nearby landmark?'},
+{op:'What number are you calling from?'}
+];
+let scenario=scenarios[0],dial='',step=-1,lines=[],start=0,tick=null;
+let selectedVoice=null,rec=null,micStream=null,micReady=false,voiceOn=false,accepting=false,awaitingTap=false,speaking=false,ignoreUntil=0,lastHandlerLine='';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition, canSR=!!SR;
+function status(){
+  if(!canSR){$('micState').textContent='Mic: speech recognition not supported';$('answerStatus').textContent='Use Chrome/Edge if needed';return}
+  if(!micReady){$('micState').textContent='Mic: tap START VOICE MODE';$('answerStatus').textContent='Start voice mode first';return}
+  if(speaking){$('micState').textContent='Mic: on, ignoring handler voice';$('answerStatus').textContent='Wait for the handler';return}
+  if(accepting){$('micState').textContent='Mic: listening now';$('answerStatus').textContent='Speak now';return}
+  $('micState').textContent='Mic: on for this session';$('answerStatus').textContent=awaitingTap?'Tap to speak':'Voice mode ready';
+}
+function updateListen(){
+  const b=$('listenBtn'); b.className='bigBtn listenMain';
+  if(!micReady){b.disabled=false;b.classList.add('ready');b.textContent='START VOICE MODE';status();return}
+  if(step<0||step>=steps.length){b.disabled=true;b.classList.add('wait');b.textContent='TAP TO SPEAK';status();return}
+  if(accepting){b.disabled=false;b.classList.add('listening');b.textContent='LISTENING - SPEAK NOW';status();return}
+  if(awaitingTap&&!speaking){b.disabled=false;b.classList.add('ready');b.textContent='TAP TO SPEAK';status();return}
+  b.disabled=true;b.classList.add('wait');b.textContent='WAIT FOR HANDLER';status();
+}
+function pickVoice(){if(!('speechSynthesis'in window))return null;const voices=speechSynthesis.getVoices()||[];if(!voices.length)return null;const names=['Google UK English Female','Google UK English Male','Microsoft Sonia Online','Microsoft Ryan Online','Microsoft Libby Online','Serena','Daniel','Samantha','Kate','Amy','Arthur','Martha'];for(const n of names){const v=voices.find(x=>x.name===n);if(v)return v}return voices.find(v=>(v.lang||'').toLowerCase().startsWith('en-gb'))||voices.find(v=>(v.lang||'').toLowerCase().startsWith('en'))||voices[0]}
+function warmVoice(){selectedVoice=pickVoice()||selectedVoice}if('speechSynthesis'in window){speechSynthesis.onvoiceschanged=warmVoice;setTimeout(warmVoice,300)}
+function add(who,text,cls){lines.push({who,text,cls});$('scriptBox').innerHTML=lines.map((l,i)=>`<div class="line"><div class="who">${l.who}</div><div class="bubble ${l.cls||''} ${i===lines.length-1&&l.who==='Handler'?'current':''}">${l.text}</div></div>`).join('');$('scriptBox').scrollTop=$('scriptBox').scrollHeight}
+function renderScenario(){$('scenarioTitle').textContent=scenario.title;$('scenarioText').textContent=scenario.text;$('scenarioId').textContent='AMBULANCE '+scenario.id}
+function renderDial(){$('digits').textContent=dial||' ';$('callBtn').disabled=!(dial==='999')||step!==-1}
+function say(text,after){
+  const clean=String(text||'').replace(/\s+/g,' ').trim(); accepting=false; awaitingTap=false; speaking=true; ignoreUntil=Date.now()+3000; updateListen();
+  function finish(){if(!speaking)return;speaking=false;ignoreUntil=Date.now()+900;setTimeout(()=>{awaitingTap=(step>=0&&step<steps.length);updateListen();if(after)after()},600)}
+  if(!('speechSynthesis'in window)){setTimeout(finish,Math.max(2200,clean.length*70));return}
+  warmVoice(); speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(clean); u.lang=(selectedVoice&&selectedVoice.lang)||'en-GB'; if(selectedVoice)u.voice=selectedVoice; u.rate=.88; u.pitch=1.03; u.volume=1; u.onend=finish; u.onerror=finish; speechSynthesis.speak(u); setTimeout(finish,Math.max(2800,clean.length*85));
+}
+function isHandlerEcho(text){const t=String(text||'').toLowerCase().trim(); if(t.length<2)return true; const p=String(lastHandlerLine||'').toLowerCase(); if(p&&(t.includes(p.slice(0,16))||p.includes(t)&&t.length>8))return true; const echoes=['emergency which service','which service do you require','ambulance tell me','is the patient awake','is the patient breathing','what is the address','what number are you calling from','calling nine nine nine']; return echoes.some(e=>t.includes(e)||(e.includes(t)&&t.length>9));}
+function startRecognitionOnce(){
+  if(!canSR||!voiceOn||rec)return;
+  try{rec=new SR();rec.lang='en-GB';rec.interimResults=false;rec.maxAlternatives=1;try{rec.continuous=true}catch(e){}
+    rec.onresult=e=>{for(let i=e.resultIndex||0;i<e.results.length;i++){const r=e.results[i];if(!r||!r[0]||!r.isFinal)continue;const text=String(r[0].transcript||'').trim();if(!accepting||speaking||Date.now()<ignoreUntil||step<0||step>=steps.length)continue;if(isHandlerEcho(text)){$('micState').textContent='Mic: ignored background sound';continue}answer(text);break}};
+    rec.onerror=()=>{rec=null; if(voiceOn&&micReady){setTimeout(startRecognitionOnce,700)} updateListen()};
+    rec.onend=()=>{rec=null; if(voiceOn&&micReady){setTimeout(startRecognitionOnce,700)} updateListen()};
+    rec.start(); status();
+  }catch(e){rec=null; $('micState').textContent='Mic: browser paused. Tap START VOICE MODE again.'; updateListen()}
+}
+async function enableVoiceMode(){
+  if(!canSR){$('enableVoiceBtn').textContent='VOICE NOT AVAILABLE';$('enableVoiceBtn').disabled=true;status();return}
+  try{
+    if(!micStream&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){$('micState').textContent='Mic: asking permission once...';micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
+    micReady=true;voiceOn=true;$('enableVoiceBtn').textContent='VOICE MODE ON';$('enableVoiceBtn').disabled=true;startRecognitionOnce();updateListen();
+  }catch(e){micReady=false;voiceOn=false;$('enableVoiceBtn').textContent='TRY START VOICE MODE AGAIN';$('micState').textContent='Mic: blocked - allow microphone';updateListen()}
+}
+function handler(){const s=steps[step];if(!s){finish();return}lastHandlerLine=s.op;add('Handler',s.op,'');$('stepBadge').textContent='Step '+(step+1)+' of '+steps.length;say(s.op)}
+function answer(text){if(step<0||step>=steps.length)return;accepting=false;awaitingTap=false;add('Caller',text,'user');updateListen();step++; if(step>=steps.length){setTimeout(finish,450)}else{setTimeout(handler,450)}}
+function finish(){accepting=false;awaitingTap=false;speaking=false;step=steps.length;$('globalStatus').textContent='Scenario complete';$('phoneStatus').textContent='complete';$('stepBadge').textContent='Complete';add('Handler','Ambulance help is being sent. Stay on the line and follow the instructions you are given.','');say('Ambulance help is being sent. Stay on the line and follow the instructions you are given.');updateListen()}
+function begin(){if(dial!=='999')return;step=0;lines=[];$('scriptBox').innerHTML='';start=Date.now();if(tick)clearInterval(tick);tick=setInterval(()=>{const s=Math.floor((Date.now()-start)/1000);$('timer').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},250);$('callBtn').disabled=true;$('endBtn').disabled=false;$('callLine').textContent='CALL CONNECTED';$('phoneStatus').textContent='connected';$('globalStatus').textContent='Connected';add('System','Calling 999...','');say('Calling nine nine nine.',()=>setTimeout(handler,250))}
+function end(){accepting=false;awaitingTap=false;speaking=false;if(tick)clearInterval(tick);tick=null;$('timer').textContent='00:00';dial='';step=-1;lines=[];$('scriptBox').innerHTML='';$('callLine').textContent='Dial 999 then press CALL';$('phoneStatus').textContent='idle';$('globalStatus').textContent='Ready';$('endBtn').disabled=true;$('stepBadge').textContent='Not connected';renderDial();updateListen()}
+function nextScenario(){if(step!==-1){say('Please end the call first.');return}scenario=scenarios[(scenarios.indexOf(scenario)+1)%scenarios.length];renderScenario()}
+['1','2','3','4','5','6','7','8','9','clear','0','back'].forEach(k=>{const d=document.createElement('div');d.className='key';d.innerHTML=k==='clear'?'<b>C</b><span>Clear</span>':k==='back'?'<b>⌫</b><span>Back</span>':`<b>${k}</b><span>${k==='0'?'+':'&nbsp;'}</span>`;$('pad').appendChild(d);d.onclick=()=>{if(step!==-1)return;if(k==='clear')dial='';else if(k==='back')dial=dial.slice(0,-1);else if(dial.length<3)dial+=k;renderDial()}});
+$('enableVoiceBtn').onclick=enableVoiceMode;$('listenBtn').onclick=()=>{if(!micReady){enableVoiceMode();return}if(step<0||step>=steps.length||speaking)return;awaitingTap=false;accepting=true;ignoreUntil=Date.now()+450;startRecognitionOnce();updateListen()};$('callBtn').onclick=begin;$('endBtn').onclick=end;$('nextBtn').onclick=nextScenario;$('resetBtn').onclick=end;$('readBtn').onclick=()=>say('Ambulance scenario. '+scenario.text+' Dial nine nine nine and ask for ambulance.');renderScenario();renderDial();updateListen();
+})();
+</script>
+</body>
+</html>
